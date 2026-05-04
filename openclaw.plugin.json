@@ -1,0 +1,34 @@
+{
+  "id": "brewfather",
+  "providerAuthEnvVars": {
+    "brewfather": ["BREWFATHER_USER_ID", "BREWFATHER_API_KEY"]
+  },
+  "uiHints": {
+    "auth.userId": {
+      "label": "Brewfather User ID",
+      "help": "Found in Brewfather Settings → Generate API Key (fallback: BREWFATHER_USER_ID env var).",
+      "sensitive": false,
+      "placeholder": "your-user-id"
+    },
+    "auth.apiKey": {
+      "label": "Brewfather API Key",
+      "help": "Generated in Brewfather Settings → Generate API Key (fallback: BREWFATHER_API_KEY env var).",
+      "sensitive": true,
+      "placeholder": "your-api-key"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "auth": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userId": { "type": ["string", "object"] },
+          "apiKey": { "type": ["string", "object"] }
+        }
+      }
+    }
+  }
+}
